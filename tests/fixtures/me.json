@@ -1,0 +1,18 @@
+{
+  "avatar_url": "https://i1.sndcdn.com/avatars-000000000000-example-large.jpg",
+  "city": null,
+  "country_code": null,
+  "first_name": "",
+  "followers_count": 12,
+  "full_name": "",
+  "id": 123456789,
+  "kind": "user",
+  "last_modified": "2026-01-01T00:00:00Z",
+  "last_name": "",
+  "permalink": "example-artist",
+  "permalink_url": "https://soundcloud.com/example-artist",
+  "uri": "https://api.soundcloud.com/users/123456789",
+  "urn": "soundcloud:users:123456789",
+  "username": "Example Artist",
+  "verified": false
+}
