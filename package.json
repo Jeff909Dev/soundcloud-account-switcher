@@ -17,11 +17,6 @@
     "icons": "node scripts/icons.mjs",
     "verify-dist": "scripts/verify-dist.sh"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/chrome": "^0.3.4",
