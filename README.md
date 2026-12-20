@@ -1,4 +1,4 @@
-<p align="center"><img src="src/icons/icon-128.png" width="96" height="96" alt="Account Switcher for SoundCloud icon: two overlapping profile pictures"></p>
+<p align="center"><img src="src/icons/icon-128.png" width="96" height="96" alt="Account Switcher for SoundCloud icon: a person on an orange cloud with a switch badge"></p>
 
 <h1 align="center">Account Switcher for SoundCloud</h1>
 
