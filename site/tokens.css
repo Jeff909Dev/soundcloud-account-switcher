@@ -1,0 +1,142 @@
+/* Design tokens shared by the popup and the site. Same shapes as Account Switcher for Claude, with an
+   orange accent and a neutral grey ground.
+     data-theme = dark | light   (absent: follow the system)
+   Sans for the UI, mono for numbers and keys. */
+
+:root {
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-ui: var(--font-sans);
+
+  --fs-xxs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-base: var(--fs-sm);
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+}
+
+:root,
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #0b0b0b;
+  --surface-2: #1f1f1f;
+  --surface-3: #2a2a2a;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --text: #f2f2f2;
+  --text-2: #c8c8c8;
+  --muted: #999999;
+  --faint: #666666;
+  --accent: #ff7533;         /* text and glyphs on the dark ground */
+  --accent-strong: #cc4400;  /* primary button: white text stays above 4.5:1 */
+  --accent-tint: rgba(255, 85, 0, 0.16);
+  --success: #4eba65;
+  --error: #ff6b80;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f7f7f7;
+  --surface-2: #f2f2f2;
+  --surface-3: #e5e5e5;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.20);
+  --text: #111111;
+  --text-2: #333333;
+  --muted: #666666;
+  --faint: #999999;
+  --accent: #cc4400;
+  --accent-strong: #cc4400;
+  --accent-tint: rgba(255, 85, 0, 0.10);
+  --success: #2f8f46;
+  --error: #c4314b;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.16);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #ffffff;
+    --surface: #f7f7f7;
+    --surface-2: #f2f2f2;
+    --surface-3: #e5e5e5;
+    --border: rgba(0, 0, 0, 0.10);
+    --border-strong: rgba(0, 0, 0, 0.20);
+    --text: #111111;
+    --text-2: #333333;
+    --muted: #666666;
+    --faint: #999999;
+    --accent: #cc4400;
+    --accent-strong: #cc4400;
+    --accent-tint: rgba(255, 85, 0, 0.10);
+    --success: #2f8f46;
+    --error: #c4314b;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.16);
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.ok { color: var(--success); }
+.err { color: var(--error); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 26px; padding: 0 10px; border-radius: var(--r-md);
+  border: 0.5px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+  font: inherit; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { background: var(--surface-3); }
+.btn.primary { background: var(--accent-strong); border-color: transparent; color: #fff; font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn.ghost:hover { background: var(--surface-2); color: var(--text); }
+.btn.block { width: 100%; height: 32px; }
+
+.kbd {
+  display: inline-block; min-width: 16px; padding: 0 4px; border-radius: 3px;
+  border: 0.5px solid var(--border-strong); background: var(--surface-2);
+  font-family: var(--font-mono); font-size: var(--fs-xxs); line-height: 15px; text-align: center; color: var(--muted);
+}
+
+.input {
+  width: 100%; height: 30px; padding: 0 10px; border-radius: var(--r-md);
+  border: 0.5px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit;
+}
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint); }
+
+.avatar {
+  display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  font-family: var(--font-sans); font-size: 10px; font-weight: 600; color: #fff;
+}
+
+.divider { height: 0.5px; background: var(--border); margin: 0; border: 0; }
+
+/* Segmented control (settings) */
+.seg { display: inline-flex; padding: 2px; border-radius: var(--r-md); background: var(--surface-2); border: 0.5px solid var(--border); }
+.seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-xxs); padding: 2px 8px; border-radius: 6px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 0 0 0.5px var(--border-strong); }
+
+/* Spinner: a small waveform that rises and falls */
+@keyframes wave-glyph { 0% { content: "▁▃▅"; } 25% { content: "▃▅▇"; } 50% { content: "▅▇▅"; } 75% { content: "▇▅▃"; } }
+.spinner::before { content: "▁▃▅"; color: var(--accent); animation: wave-glyph 0.8s steps(1) infinite; font-family: var(--font-mono); letter-spacing: -1px; }
+@media (prefers-reduced-motion: reduce) { .spinner::before { animation: none; } }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy · Account Switcher for SoundCloud</title>
+    <meta name="description" content="What Account Switcher for SoundCloud stores, what it sends and to whom: everything stays in your browser and it only talks to SoundCloud." />
+    <link rel="icon" href="icon-128.png" />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      :root { --fs-base: 15px; }
+      body { line-height: 1.6; }
+      main { max-width: 720px; margin: 0 auto; padding: 56px 16px 72px; }
+      .brand { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; font-size: 15px; }
+      .brand a { color: var(--text); text-decoration: none; }
+      h1 { font-weight: 700; letter-spacing: -0.02em; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 12px 0 4px; }
+      .date { color: var(--muted); font-size: 13px; margin: 0 0 24px; }
+      .lead { color: var(--text-2); font-size: 17px; margin: 0 0 20px; }
+      .card { margin: 0 0 8px; padding: 14px 18px; border-radius: var(--r-lg); border: 0.5px solid var(--border); background: var(--surface); }
+      .card ul { margin: 0; }
+      h2 { font-size: 15px; font-weight: 600; margin: 36px 0 10px; }
+      p { margin: 0 0 12px; color: var(--text-2); }
+      ul { margin: 0 0 12px; padding-left: 20px; }
+      li { margin: 6px 0; color: var(--text-2); }
+      b { color: var(--text); font-weight: 600; }
+      code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+      footer { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; color: var(--muted); font-size: 13px; }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand"><img src="icon-128.png" width="28" height="28" alt="" /><a href="./">Account Switcher for SoundCloud</a></p>
+      <h1>Privacy policy</h1>
+      <p class="date">Last updated 20 December 2026 · applies to version 0.1.0 and later</p>
+      <p class="lead">Account Switcher for SoundCloud is a Chrome extension that keeps several SoundCloud accounts signed in and switches between them. It is an independent open-source project, unofficial and not affiliated with SoundCloud. This page says exactly what it stores, what it sends and to whom.</p>
+      <div class="card">
+        <ul>
+          <li><b>Everything it stores stays in your browser</b>, on this computer.</li>
+          <li><b>It only talks to SoundCloud</b>, with requests SoundCloud's own pages make anyway.</li>
+          <li><b>No servers of ours, no analytics, no ads, no selling.</b> Nobody but you gets your data.</li>
+        </ul>
+      </div>
+
+      <h2>What it stores</h2>
+      <p>The extension keeps its data in <code>chrome.storage.local</code>, its private storage inside your Chrome profile:</p>
+      <ul>
+        <li><b>For each account you save:</b> its SoundCloud cookies, including the <code>oauth_token</code> cookie that keeps you signed in; the details SoundCloud reports for it (user id, display name and profile permalink); and the label and colour you give it.</li>
+        <li><b>SoundCloud's web <code>client_id</code>:</b> a public identifier of SoundCloud's own web app, read from the requests SoundCloud's pages make. It identifies SoundCloud's app, not you.</li>
+        <li><b>Your preference:</b> the theme.</li>
+      </ul>
+      <p>While you add an account, the login you were using is kept in <code>chrome.storage.session</code> (in memory, cleared when Chrome closes) so Cancel can restore it.</p>
+      <p>Like all extension storage, it is <b>not encrypted at rest</b>: Chrome keeps it as files in your profile folder. Websites and other extensions can't read it, but anyone or any program with access to your computer account could, just as they could read your browser's own cookies. It is never synced to your Google account or to other devices.</p>
+
+      <h2>What it sends, and to whom</h2>
+      <p>The extension only sends one kind of request, to SoundCloud, from your browser:</p>
+      <ul>
+        <li>When you add or switch an account, it asks SoundCloud's API who the session belongs to (<code>https://api-v2.soundcloud.com/me</code>), with that account's own access token, to confirm the login before using it.</li>
+      </ul>
+      <p>This is the same request SoundCloud's own pages make. To switch, the extension puts the saved SoundCloud cookies of the chosen account in your browser and reloads your SoundCloud tabs. The cookie set by SoundCloud's bot check (DataDome) and your cookie-banner choice (OneTrust) belong to your browser, so it leaves them alone.</p>
+      <p>To learn SoundCloud's web <code>client_id</code>, it looks at the addresses of the requests SoundCloud's pages send to <code>api-v2.soundcloud.com</code>. It doesn't block, change or record them, and doesn't read their content. It runs no code on SoundCloud pages and doesn't read what you listen to, upload, write or type.</p>
+      <p>There are <b>no servers of ours</b> and <b>no analytics, tracking, ads or crash reports</b>. Your data is <b>never sold, shared or transferred</b> to anyone, and it is used only for the features described here, never for anything unrelated such as advertising or credit decisions. The extension runs <b>no remote code</b>: everything it runs ships in the package you install.</p>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><b>Cookies</b> and access to <b>soundcloud.com</b>: read, save and restore SoundCloud cookies to switch accounts, ask SoundCloud who a session belongs to, and reload your SoundCloud tabs after a switch.</li>
+        <li><b>Storage</b>: keep the data listed above on your computer.</li>
+        <li><b>Web requests</b>: read the address of SoundCloud's own API requests to learn its web <code>client_id</code>.</li>
+      </ul>
+
+      <h2>Keeping and deleting your data</h2>
+      <p>Data stays until you delete it:</p>
+      <ul>
+        <li><b>Manage → Remove</b> deletes that account's saved cookies and details from the extension. It doesn't sign the account out of SoundCloud.</li>
+        <li><b>Uninstalling the extension</b> deletes everything it stored.</li>
+      </ul>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version is published on this page with a new date, and every change is visible in the project's history on GitHub.</p>
+
+      <h2>Contact</h2>
+      <p>Questions or concerns: open an issue on <a href="https://github.com/Jeff909Dev/soundcloud-account-switcher/issues">GitHub issues</a>. The full source code is on <a href="https://github.com/Jeff909Dev/soundcloud-account-switcher">GitHub</a>.</p>
+
+      <footer><span>MIT licensed</span><a href="./">Home</a><a href="https://github.com/Jeff909Dev/soundcloud-account-switcher">GitHub</a><span>Unofficial — not affiliated with SoundCloud. SoundCloud is a trademark of its owner.</span></footer>
+    </main>
+  </body>
+</html>
