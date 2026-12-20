@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders scripts/icon.svg to the extension's PNG icons in headless Chromium, then copies the 128 px one to the
-// landing page and the store listing. At 16 px the switch badge is a smudge, so that size leaves it out.
+// landing page. At 16 px the switch badge is a smudge, so that size leaves it out.
 import { copyFile, mkdir, readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
@@ -14,4 +14,4 @@ for (const size of [16, 32, 48, 128]) {
   await page.locator("svg").screenshot({ path: `src/icons/icon-${size}.png`, omitBackground: true });
 }
 await browser.close();
-for (const copy of ["site/icon-128.png", "store/icon-128.png"]) await copyFile("src/icons/icon-128.png", copy);
+await copyFile("src/icons/icon-128.png", "site/icon-128.png");

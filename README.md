@@ -87,10 +87,10 @@ pnpm test          # unit tests
 pnpm test:e2e      # the real extension in Chromium, against a local fake SoundCloud
 pnpm build         # dist/ — Load unpacked from there
 pnpm zip           # soundcloud-account-switcher.zip
-CAPTURE_STORE=1 pnpm test:e2e   # re-renders the Chrome Web Store images in store/
+CAPTURE_STORE=1 pnpm test:e2e   # re-renders the popup pictures in site/ and docs/images/
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). `store/` holds the Chrome Web Store listing and the steps to submit it.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limitations
 

@@ -8,12 +8,14 @@ import { expect, test } from "./fixtures";
 import { addAccount } from "./flows";
 
 // Chrome Web Store assets: `CAPTURE_STORE=1 pnpm test:e2e` renders store/screenshots/*.png (1280×800) from the real
-// extension against the fake SoundCloud (demo accounts only), store/promo-440x280.png from store/promo-440x280.html,
+// extension against the fake SoundCloud (demo accounts only), store/promo-440x280.png from store/promo-440x280.html
+// when that local file exists (store/ isn't committed),
 // and the popup pictures of the landing page (site/screenshot.png) and the README (docs/images/switch-accounts.png).
 if (process.env.CAPTURE_STORE) {
   const RAW = path.resolve("test-results/store");
   const SHOTS = path.resolve("store/screenshots");
-  const ICON = pathToFileURL(path.resolve("store/icon-128.png")).href;
+  const ICON = pathToFileURL(path.resolve("src/icons/icon-128.png")).href;
+  const PROMO = path.resolve("store/promo-440x280.html");
   const TOKENS = fs.readFileSync("site/tokens.css", "utf8");
   const UNOFFICIAL = "Unofficial — not affiliated with SoundCloud.";
 
@@ -104,8 +106,9 @@ if (process.env.CAPTURE_STORE) {
       sub: "Rename, reorder, colour or remove accounts. Sessions stay in this Chrome profile and the extension only talks to SoundCloud: no servers, no analytics.",
     });
 
+    if (!fs.existsSync(PROMO)) return;
     await out.setViewportSize({ width: 440, height: 280 });
-    await out.goto(pathToFileURL(path.resolve("store/promo-440x280.html")).href);
+    await out.goto(pathToFileURL(PROMO).href);
     await out.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
     await out.screenshot({ path: "store/promo-440x280.png", scale: "css" });
     expect(pngSize("store/promo-440x280.png")).toEqual({ width: 440, height: 280 });
